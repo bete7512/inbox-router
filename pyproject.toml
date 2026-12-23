@@ -20,6 +20,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.scripts]
+tg = "inbox_router_gate.cli:app"
+
 [tool.setuptools]
 packages = ["inbox_router_gate"]
 
