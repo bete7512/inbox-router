@@ -17,5 +17,6 @@ Stack: Python 3.12, Postgres 16 (Docker Compose), pydantic, psycopg, pytest. Pac
 ## Working style
 
 - One purpose per change. Do not build ahead.
+- Keep `cli.py` thin. A command reads its arguments, calls a function and prints the result. Logic lives in functions that return data, so an API can call the same functions later.
 - Unit tests use `FakeModel` only. Ask before running anything that calls a real model, because it costs money.
 - Run `/check` before saying work is finished.
