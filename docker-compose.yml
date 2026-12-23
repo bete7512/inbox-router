@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      # Local development only. The port below is not reachable from other machines.
+      POSTGRES_USER: inbox_router
+      POSTGRES_PASSWORD: inbox_router
+      POSTGRES_DB: inbox_router_gate
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U inbox_router -d inbox_router_gate"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:
