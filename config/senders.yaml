@@ -1,0 +1,16 @@
+# Senders you know, and who they are to you. All addresses here are fictional.
+# Only an exact match counts, so a lookalike address stays unknown.
+
+addresses:
+  - { address: maya@work.example, role: boss }
+  - { address: dawit@work.example, role: colleague }
+  - { address: sam@friends.example, role: friend }
+  - { address: abebe@family.example, role: family }
+  # Only vendors can get a payment suggestion.
+  - { address: billing@hosting.example, role: vendor }
+  - { address: billing@design.example, role: vendor }
+  - { address: billing@cloud.example, role: vendor }
+
+# Every address at these domains gets the role.
+domains:
+  - { domain: school.example, role: school }
