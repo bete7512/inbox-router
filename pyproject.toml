@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-router"
+version = "0.1.0"
+description = "Personal inbox assistant that routes work between code rules, cheap models and strong models."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "python-dateutil>=2.9",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["inbox_router_gate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
